@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nolca Cafetería — Café y chocolate artesanal en Buenos Aires</title>
+<meta name="description" content="Cafetería y chocolatería artesanal con tres sucursales en Buenos Aires. Café tostado propio y chocolate hecho a mano, con envíos a todo el país.">
+<meta property="og:title" content="Nolca Cafetería">
+<meta property="og:description" content="Café tostado propio y chocolate hecho a mano. Tres sucursales en Buenos Aires.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/hero-cafe.webp">
+<meta name="theme-color" content="#3E2417">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&family=Karla:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ground:#FBF6E7;
+  --surface:#FFFFFF;
+  --surface-2:#F3EBD7;
+  --ink:#1B100A;
+  --ink-2:#5C4636;
+  --muted:#8B7A69;
+  --brand:#3E2417;
+  --brand-2:#79452F;
+  --accent:#6F8144;
+  --accent-ink:#4E5C2C;
+  --accent-soft:#DCE5C0;
+  --line:rgba(62,36,23,.15);
+  --line-strong:rgba(62,36,23,.32);
+  --card:#FFFFFF;
+  --shadow:0 1px 2px rgba(62,36,23,.06), 0 12px 32px -12px rgba(62,36,23,.18);
+  --shadow-lg:0 24px 60px -24px rgba(27,16,10,.45);
+  --ticker-bg:#3E2417;
+  --ticker-fg:#FBF6E7;
+  --on-accent:#12190A;
+  --deep:#3E2417;
+  --deep-fg:#F6EEE0;
+  --deep-fg-2:#C7B294;
+  --deep-line:rgba(246,238,224,.17);
+  --deep-line-2:rgba(246,238,224,.24);
+  --deep-accent:#BED08A;
+  --r:14px;
+  --r-sm:9px;
+  --maxw:1180px;
+  --ff-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --ff-body:"Karla","Helvetica Neue",Arial,sans-serif;
+  --ff-mono:"DM Mono","SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#150E08;
+    --surface:#1F150E;
+    --surface-2:#2A1D13;
+    --ink:#F4EADA;
+    --ink-2:#C9B7A2;
+    --muted:#9C8974;
+    --brand:#E9D9C1;
+    --brand-2:#C99F7C;
+    --accent:#AFC178;
+    --accent-ink:#C6D694;
+    --accent-soft:#3A4322;
+    --line:rgba(244,234,218,.14);
+    --line-strong:rgba(244,234,218,.28);
+    --card:#211710;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 32px -12px rgba(0,0,0,.6);
+    --shadow-lg:0 24px 60px -24px rgba(0,0,0,.8);
+    --ticker-bg:#2A1D13;
+    --ticker-fg:#E9D9C1;
+    --on-accent:#15200A;
+    --deep:#241811;
+    --deep-fg:#F0E4D1;
+    --deep-fg-2:#B5A18A;
+    --deep-line:rgba(240,228,209,.14);
+    --deep-line-2:rgba(240,228,209,.22);
+    --deep-accent:#AFC178;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#150E08;
+  --surface:#1F150E;
+  --surface-2:#2A1D13;
+  --ink:#F4EADA;
+  --ink-2:#C9B7A2;
+  --muted:#9C8974;
+  --brand:#E9D9C1;
+  --brand-2:#C99F7C;
+  --accent:#AFC178;
+  --accent-ink:#C6D694;
+  --accent-soft:#3A4322;
+  --line:rgba(244,234,218,.14);
+  --line-strong:rgba(244,234,218,.28);
+  --card:#211710;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 32px -12px rgba(0,0,0,.6);
+  --shadow-lg:0 24px 60px -24px rgba(0,0,0,.8);
+  --ticker-bg:#2A1D13;
+  --ticker-fg:#E9D9C1;
+  --on-accent:#15200A;
+  --deep:#241811;
+  --deep-fg:#F0E4D1;
+  --deep-fg-2:#B5A18A;
+  --deep-line:rgba(240,228,209,.14);
+  --deep-line-2:rgba(240,228,209,.22);
+  --deep-accent:#AFC178;
+}
+
+/* ============ BASE ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;background:var(--ground);color:var(--ink);
+  font-family:var(--ff-body);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:24px}
+h1,h2,h3{font-family:var(--ff-display);font-weight:600;text-wrap:balance;margin:0;line-height:1.08;letter-spacing:-.02em}
+p{margin:0}
+.eyebrow{
+  font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent-ink);margin:0 0 14px;display:flex;align-items:center;gap:10px;
+}
+.eyebrow::after{content:"";height:1px;flex:1;background:var(--line);max-width:80px}
+.sec{padding:clamp(64px,9vw,116px) 0}
+.sec-title{font-size:clamp(2rem,4.4vw,3.15rem)}
+.lead{color:var(--ink-2);font-size:1.06rem;max-width:62ch}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:60;
+  background:color-mix(in srgb,var(--ground) 88%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .3s,background .3s;
+}
+.nav.stuck{border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;gap:20px;height:72px}
+.logo{display:flex;align-items:baseline;gap:9px;text-decoration:none;margin-right:auto}
+.logo b{font-family:var(--ff-display);font-size:1.6rem;font-weight:600;letter-spacing:-.045em;color:var(--brand)}
+.logo span{font-family:var(--ff-mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.nav-links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav-links a{
+  text-decoration:none;font-size:.93rem;font-weight:500;padding:9px 14px;border-radius:99px;
+  color:var(--ink-2);transition:color .2s,background .2s;
+}
+.nav-links a:hover{color:var(--ink);background:var(--surface-2)}
+.nav-act{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  width:42px;height:42px;display:grid;place-items:center;border-radius:99px;
+  border:1px solid var(--line);background:transparent;transition:background .2s,border-color .2s;position:relative;
+}
+.icon-btn:hover{background:var(--surface-2);border-color:var(--line-strong)}
+.icon-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.badge{
+  position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;
+  background:var(--accent);color:var(--on-accent);font-family:var(--ff-mono);font-size:.68rem;font-weight:500;
+  display:grid;place-items:center;transform:scale(0);transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+.badge.on{transform:scale(1)}
+.burger{display:none}
+@media (max-width:900px){
+  .nav-links{
+    position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:var(--ground);
+    border-bottom:1px solid var(--line);padding:10px 20px 22px;
+    transform:translateY(-120%);transition:transform .35s cubic-bezier(.4,0,.2,1);
+  }
+  .nav-links.open{transform:translateY(0)}
+  .nav-links a{display:block;padding:13px 6px;font-size:1.05rem;border-radius:0}
+  .burger{display:grid}
+}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:min(92vh,780px);display:flex;align-items:flex-end;overflow:hidden;background:#150E08}
+.hero-img{position:absolute;inset:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;opacity:.62;transform:scale(1.06);animation:slowzoom 22s ease-out forwards}
+@keyframes slowzoom{to{transform:scale(1)}}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(21,14,8,.75) 0%,rgba(21,14,8,.25) 38%,rgba(21,14,8,.88) 100%);
+}
+.hero-in{position:relative;z-index:2;width:100%;padding-block:0 clamp(48px,7vw,84px);color:#F7EFE0}
+.hero h1{
+  font-size:clamp(3.4rem,13vw,10.5rem);line-height:.82;letter-spacing:-.055em;font-weight:600;
+  color:#FBF6E7;margin:0 0 6px;
+}
+.hero-sub{
+  font-family:var(--ff-display);font-size:clamp(1.15rem,2.5vw,1.85rem);font-style:italic;
+  font-weight:300;color:#E4D3B8;max-width:22ch;line-height:1.25;margin-bottom:30px;
+}
+.hero-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero-meta{
+  display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;padding-top:22px;
+  border-top:1px solid rgba(251,246,233,.2);font-family:var(--ff-mono);font-size:.76rem;
+  letter-spacing:.1em;text-transform:uppercase;color:#CDB99B;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:99px;
+  text-decoration:none;font-weight:600;font-size:.95rem;border:1.5px solid transparent;
+  background:transparent;color:inherit;
+  transition:transform .2s,background .2s,color .2s,border-color .2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn-primary:hover{filter:brightness(1.08) saturate(1.1)}
+.btn-ghost{border-color:rgba(251,246,233,.42);color:#FBF6E7}
+.btn-ghost:hover{background:rgba(251,246,233,.12);border-color:#FBF6E7}
+.btn-line{border-color:var(--line-strong);color:var(--ink)}
+.btn-line:hover{background:var(--surface-2)}
+.btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ============ TICKER ============ */
+.ticker{background:var(--ticker-bg);color:var(--ticker-fg);overflow:hidden;padding:13px 0}
+.ticker-track{display:flex;gap:0;width:max-content;animation:slide 34s linear infinite}
+.ticker-track span{
+  font-family:var(--ff-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  padding-inline:26px;white-space:nowrap;display:flex;align-items:center;gap:26px;
+}
+.ticker-track span::after{content:"◆";font-size:.6rem;opacity:.5}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ============ HISTORIA ============ */
+.historia{background:var(--surface-2)}
+.hist-grid{display:grid;grid-template-columns:1fr;gap:clamp(36px,5vw,72px);align-items:start}
+@media (min-width:940px){.hist-grid{grid-template-columns:0.92fr 1.08fr}}
+.hist-intro h2{font-size:clamp(2.1rem,4.6vw,3.4rem);margin-bottom:22px}
+.hist-intro .lead{font-size:1.12rem}
+.hist-fig{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-lg);margin-top:32px}
+.hist-fig img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.qa{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.qa-item{border-bottom:1px solid var(--line);padding:26px 0}
+.qa-item h3{
+  font-family:var(--ff-body);font-size:.79rem;font-weight:700;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--accent-ink);margin-bottom:12px;
+}
+.qa-item p{font-family:var(--ff-display);font-size:clamp(1.08rem,1.9vw,1.32rem);font-weight:300;line-height:1.5;color:var(--ink)}
+
+/* ============ TIENDA ============ */
+.shop-head{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between;margin-bottom:34px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  padding:9px 18px;border-radius:99px;border:1px solid var(--line-strong);background:transparent;
+  font-size:.87rem;font-weight:600;color:var(--ink-2);transition:all .2s;
+}
+.chip:hover{border-color:var(--accent);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:clamp(14px,2.4vw,28px)}
+@media (min-width:600px){.grid{grid-template-columns:repeat(auto-fill,minmax(228px,1fr))}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.4,0,.2,1),box-shadow .3s,border-color .3s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--line-strong)}
+.card-media{position:relative;aspect-ratio:1;overflow:hidden;background:var(--surface-2)}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.card:hover .card-media img{transform:scale(1.05)}
+.card-over{
+  position:absolute;inset:0;background:linear-gradient(0deg,rgba(21,14,8,.94) 0%,rgba(21,14,8,.55) 70%,rgba(21,14,8,0) 100%);
+  color:#F4EADA;display:flex;align-items:flex-end;padding:18px;font-size:.88rem;line-height:1.45;
+  opacity:0;transition:opacity .3s;
+}
+.card:hover .card-over,.card:focus-within .card-over{opacity:1}
+.tag{
+  position:absolute;top:12px;left:12px;z-index:2;font-family:var(--ff-mono);font-size:.63rem;
+  letter-spacing:.12em;text-transform:uppercase;background:var(--ground);color:var(--ink-2);
+  padding:5px 10px;border-radius:99px;border:1px solid var(--line);
+}
+.card-body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+@media (min-width:600px){.card-body{padding:16px 18px 18px}}
+.card-body h3{font-family:var(--ff-body);font-size:.94rem;font-weight:700;letter-spacing:0;line-height:1.3}
+@media (min-width:600px){.card-body h3{font-size:1rem}}
+.card-det{font-family:var(--ff-mono);font-size:.72rem;color:var(--muted);letter-spacing:.04em}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:14px}
+.price{font-family:var(--ff-mono);font-size:1.06rem;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink)}
+.add{
+  width:38px;height:38px;border-radius:99px;border:1px solid var(--line-strong);background:transparent;
+  display:grid;place-items:center;transition:all .2s;flex:none;
+}
+.add svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.add:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent);transform:scale(1.08)}
+.add.done{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+/* ============ CARTA DEL LOCAL ============ */
+.carta{background:var(--deep);color:var(--deep-fg)}
+.carta .eyebrow{color:var(--deep-accent)}
+.carta .eyebrow::after{background:var(--deep-line-2)}
+.carta h2{color:var(--deep-fg)}
+.carta .lead{color:var(--deep-fg-2)}
+.carta-list{display:grid;grid-template-columns:1fr;gap:0;margin-top:40px}
+@media (min-width:760px){.carta-list{grid-template-columns:1fr 1fr;column-gap:60px}}
+.carta-row{
+  display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--deep-line);
+}
+.carta-row img{width:56px;height:56px;border-radius:99px;object-fit:cover;flex:none}
+.carta-row .t{flex:1;min-width:0}
+.carta-row .t b{display:block;font-size:1rem;font-weight:700}
+.carta-row .t span{display:block;font-size:.85rem;color:var(--deep-fg-2);line-height:1.35}
+.carta-row .p{font-family:var(--ff-mono);font-size:.98rem;font-variant-numeric:tabular-nums;color:var(--deep-accent);flex:none}
+.carta-note{margin-top:32px;font-size:.9rem;color:var(--deep-fg-2);font-style:italic}
+
+/* ============ SUCURSALES ============ */
+.sucs{display:grid;grid-template-columns:1fr;gap:clamp(20px,2.6vw,30px);margin-top:44px}
+@media (min-width:820px){.sucs{grid-template-columns:repeat(3,1fr)}}
+.suc{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  display:flex;flex-direction:column;transition:box-shadow .3s,transform .3s;
+}
+.suc:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+.suc-media{position:relative;aspect-ratio:4/3.2;overflow:hidden}
+.suc-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.suc-media .b{opacity:0}
+.suc:hover .b{opacity:1}
+.suc-body{padding:22px;display:flex;flex-direction:column;gap:9px}
+.suc-body h3{font-size:1.42rem}
+.suc-addr{font-family:var(--ff-mono);font-size:.85rem;color:var(--accent-ink);letter-spacing:.02em}
+.suc-hrs{font-size:.86rem;color:var(--muted);line-height:1.45}
+.suc-desc{font-size:.93rem;color:var(--ink-2);line-height:1.5}
+
+/* ============ DONACIONES ============ */
+.dona{background:var(--surface-2)}
+.dona-grid{display:grid;grid-template-columns:1fr;gap:clamp(30px,4vw,60px);align-items:center}
+@media (min-width:900px){.dona-grid{grid-template-columns:1fr 1fr}}
+.dona-fig{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.dona-fig img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.alias{
+  display:flex;align-items:center;gap:12px;margin-top:26px;padding:14px 18px;
+  background:var(--card);border:1px dashed var(--line-strong);border-radius:var(--r-sm);
+  font-family:var(--ff-mono);font-size:.95rem;flex-wrap:wrap;
+}
+.alias b{font-weight:500;letter-spacing:.02em}
+.copy-btn{margin-left:auto;border:none;background:transparent;color:var(--accent-ink);font-family:var(--ff-body);font-weight:600;font-size:.85rem}
+
+/* ============ CONTACTO + FOOTER ============ */
+.foot{background:var(--deep);color:var(--deep-fg);padding-top:clamp(56px,7vw,86px)}
+.foot-top{display:grid;grid-template-columns:1fr;gap:44px;padding-bottom:52px}
+@media (min-width:860px){.foot-top{grid-template-columns:1.15fr .85fr}}
+.foot h2{color:var(--deep-fg);font-size:clamp(1.9rem,3.6vw,2.7rem);margin-bottom:16px}
+.foot p{color:var(--deep-fg-2)}
+.form{display:flex;flex-direction:column;gap:14px;margin-top:26px;max-width:460px}
+.form input,.form textarea{
+  font:inherit;font-size:.95rem;padding:13px 16px;border-radius:var(--r-sm);
+  background:rgba(255,255,255,.06);border:1px solid var(--deep-line-2);color:var(--deep-fg);
+}
+.form input::placeholder,.form textarea::placeholder{color:var(--deep-fg-2);opacity:.85}
+.form textarea{min-height:104px;resize:vertical}
+.form input:focus,.form textarea:focus{border-color:var(--deep-accent);outline:none}
+.form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.btn-outline-deep{border-color:var(--deep-line-2);color:var(--deep-fg)}
+.btn-outline-deep:hover{background:rgba(255,255,255,.08);border-color:var(--deep-accent);color:var(--deep-accent)}
+.form-hint{font-size:.82rem;color:var(--deep-fg-2);margin-top:2px;line-height:1.5}
+.link-btn{background:none;border:none;padding:0;font:inherit;color:var(--deep-accent);text-decoration:underline;text-underline-offset:3px}
+.foot-link-btn{background:none;border:none;padding:0;font:inherit;font-size:.95rem;color:var(--deep-fg);text-align:left;transition:color .2s}
+.foot-link-btn:hover{color:var(--deep-accent)}
+.foot-col h4{font-family:var(--ff-mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--deep-fg-2);margin:0 0 16px;font-weight:400}
+.foot-col ul{list-style:none;margin:0 0 30px;padding:0;display:flex;flex-direction:column;gap:9px}
+.foot-col a{text-decoration:none;color:var(--deep-fg);font-size:.95rem;transition:color .2s}
+.foot-col a:hover{color:var(--deep-accent)}
+.socials{display:flex;gap:10px}
+.socials a{
+  width:40px;height:40px;border-radius:99px;border:1px solid var(--deep-line-2);
+  display:grid;place-items:center;transition:all .2s;
+}
+.socials a:hover{background:var(--deep-accent);border-color:var(--deep-accent);color:#241811}
+.socials svg{width:18px;height:18px;fill:currentColor}
+.foot-bot{
+  border-top:1px solid var(--deep-line);padding:22px 0 26px;display:flex;flex-wrap:wrap;gap:12px;
+  justify-content:space-between;font-size:.82rem;color:var(--deep-fg-2);
+}
+
+/* ============ CARRITO ============ */
+.scrim{position:fixed;inset:0;background:rgba(21,14,8,.55);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.cart{
+  position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:90;background:var(--ground);
+  border-left:1px solid var(--line);display:flex;flex-direction:column;
+  transform:translateX(102%);transition:transform .4s cubic-bezier(.4,0,.2,1);box-shadow:var(--shadow-lg);
+}
+.cart.on{transform:translateX(0)}
+.cart-head{display:flex;align-items:center;gap:12px;padding:22px 22px 18px;border-bottom:1px solid var(--line)}
+.cart-head h3{font-size:1.3rem;flex:1}
+.cart-body{flex:1;overflow-y:auto;padding:8px 22px}
+.cart-empty{padding:60px 0;text-align:center;color:var(--muted);font-size:.95rem}
+.ci{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ci img{width:66px;height:66px;border-radius:var(--r-sm);object-fit:cover;flex:none}
+.ci-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.ci-t b{font-size:.93rem;font-weight:700;line-height:1.3}
+.ci-t .price{font-size:.9rem;color:var(--ink-2)}
+.qty{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:99px;padding:2px;width:fit-content}
+.qty button{width:26px;height:26px;border:none;background:transparent;border-radius:99px;display:grid;place-items:center;font-size:1rem;line-height:1;transition:background .2s}
+.qty button:hover{background:var(--surface-2)}
+.qty span{min-width:26px;text-align:center;font-family:var(--ff-mono);font-size:.85rem;font-variant-numeric:tabular-nums}
+.cart-foot{padding:20px 22px 24px;border-top:1px solid var(--line);background:var(--surface)}
+.cart-tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.cart-tot b{font-family:var(--ff-mono);font-size:1.4rem;font-variant-numeric:tabular-nums}
+.cart-note{font-size:.8rem;color:var(--muted);margin-bottom:16px}
+.cart-foot .btn{width:100%;justify-content:center}
+.modal{
+  position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:24px;
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s;
+}
+.modal.on{opacity:1;visibility:visible;pointer-events:auto}
+.modal-card{
+  background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) + 6px);
+  box-shadow:var(--shadow-lg);padding:clamp(30px,5vw,46px) clamp(24px,4vw,44px);
+  width:min(440px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;
+  transform:translateY(18px) scale(.97);transition:transform .38s cubic-bezier(.34,1.3,.64,1);
+}
+.modal.on .modal-card{transform:none}
+.modal-mark{
+  width:62px;height:62px;border-radius:99px;background:var(--accent-soft);
+  display:grid;place-items:center;margin-bottom:4px;
+}
+.modal-mark svg{width:28px;height:28px;fill:none;stroke:var(--accent-ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.modal-card h2{font-size:clamp(1.6rem,4vw,2.05rem)}
+.modal-text{color:var(--ink-2);font-size:.97rem;line-height:1.55}
+.modal-total{
+  font-family:var(--ff-mono);font-size:.85rem;color:var(--muted);letter-spacing:.04em;
+  padding:9px 16px;border:1px dashed var(--line-strong);border-radius:99px;
+}
+.modal-card .btn{margin-top:6px}
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,120%);z-index:100;
+  background:var(--deep);color:var(--deep-fg);padding:13px 22px;border-radius:99px;font-size:.9rem;font-weight:600;
+  box-shadow:var(--shadow-lg);transition:transform .35s cubic-bezier(.34,1.4,.64,1);
+}
+.toast.on{transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top"><b>Nolca</b><span>café · chocolate</span></a>
+    <ul class="nav-links" id="menu">
+      <li><a href="#top">Inicio</a></li>
+      <li><a href="#tienda">Tienda</a></li>
+      <li><a href="#carta">Carta</a></li>
+      <li><a href="#sucursales">Sucursales</a></li>
+      <li><a href="#donaciones">Donaciones</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="nav-act">
+      <button class="icon-btn burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="Abrir el carrito">
+        <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="badge" id="badge">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-img"><img src="img/hero-cafe.webp" alt="Taza de café recién servido sobre una mesa de madera"></div>
+  <div class="wrap hero-in">
+    <h1>Nolca</h1>
+    <p class="hero-sub">Cada aroma cuenta su propia historia.</p>
+    <div class="hero-row">
+      <a class="btn btn-primary" href="#tienda">Ver la tienda
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="#sucursales">Dónde encontrarnos</a>
+    </div>
+    <div class="hero-meta">
+      <span>Tres sucursales en CABA</span>
+      <span>Envíos a todo el país</span>
+      <span>Tostado propio</span>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Villa Pueyrredón · Bolivia 1123</span><span>Parque Chas · Berlín 874</span><span>Caballito · Donato Álvarez 2753</span><span>Sirviendo café todos los días</span>
+    <span>Villa Pueyrredón · Bolivia 1123</span><span>Parque Chas · Berlín 874</span><span>Caballito · Donato Álvarez 2753</span><span>Sirviendo café todos los días</span>
+  </div>
+</div>
+
+<section class="sec historia" id="historia">
+  <div class="wrap hist-grid">
+    <div class="hist-intro">
+      <p class="eyebrow">Qué es Nolca</p>
+      <h2>Tres amigos, una tostadora y muchas tardes largas.</h2>
+      <p class="lead">Nolca nació del sueño compartido de tres amigos, unidos por el amor al café, al chocolate y a los momentos simples que se vuelven eternos. Un día decidieron transformar esa calidez en un lugar donde cada aroma contara su historia.</p>
+      <figure class="hist-fig"><img src="img/interior-04.webp" alt="Interior de la cafetería Nolca con la barra y la máquina de espresso"></figure>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <h3>De dónde viene</h3>
+        <p>Surgió de tardes largas, risas sinceras y el deseo de transformar esa calidez en un lugar donde cada aroma contara su propia historia.</p>
+      </div>
+      <div class="qa-item">
+        <h3>Cuál es nuestro objetivo</h3>
+        <p>Crear un espacio donde las personas puedan detenerse, reconectar y disfrutar. Que cada visita se sienta como volver a casa: un instante cálido, simple y profundo.</p>
+      </div>
+      <div class="qa-item">
+        <h3>Qué nos diferencia</h3>
+        <p>Una esencia que no se fabrica: el cuidado artesanal y la pasión por los sabores auténticos. No solo servimos productos; compartimos momentos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tienda">
+  <div class="wrap">
+    <div class="shop-head">
+      <div>
+        <p class="eyebrow">Tienda</p>
+        <h2 class="sec-title">Llevate Nolca a tu casa</h2>
+        <p class="lead" style="margin-top:14px">Café tostado esta semana y chocolate hecho a mano. Envíos a todo el país y retiro sin cargo en cualquiera de las tres sucursales.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar productos por categoría">
+        <button class="chip" data-cat="all" aria-pressed="true">Todo</button>
+        <button class="chip" data-cat="cafe" aria-pressed="false">Café</button>
+        <button class="chip" data-cat="choco" aria-pressed="false">Chocolatería</button>
+        <button class="chip" data-cat="combo" aria-pressed="false">Combos</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"><article class="card" data-cat="choco" data-id="01-chocolate-70-cacao" data-name="Chocolate 70% cacao" data-price="3000">
+  <div class="card-media">
+    <span class="tag">Chocolatería</span>
+    <img src="img/01-chocolate-70-cacao.webp" alt="Chocolate 70% cacao" loading="lazy" width="820" height="820">
+    <div class="card-over">Semiamargo intenso, con final largo y una acidez que recuerda a la fruta roja.</div>
+  </div>
+  <div class="card-body">
+    <h3>Chocolate 70% cacao</h3>
+    <p class="card-det">Tableta 100 g</p>
+    <div class="card-foot">
+      <span class="price">$3.000</span>
+      <button class="add" aria-label="Agregar Chocolate 70% cacao al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="choco" data-id="02-chocolate-80-cacao" data-name="Chocolate 80% cacao" data-price="3200">
+  <div class="card-media">
+    <span class="tag">Chocolatería</span>
+    <img src="img/02-chocolate-80-cacao.webp" alt="Chocolate 80% cacao" loading="lazy" width="820" height="820">
+    <div class="card-over">Amargo, de notas profundas y tostadas. Para quienes ya se fueron del chocolate con leche.</div>
+  </div>
+  <div class="card-body">
+    <h3>Chocolate 80% cacao</h3>
+    <p class="card-det">Tableta 100 g</p>
+    <div class="card-foot">
+      <span class="price">$3.200</span>
+      <button class="add" aria-label="Agregar Chocolate 80% cacao al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="choco" data-id="03-chocolate-90-cacao" data-name="Chocolate 90% cacao" data-price="3500">
+  <div class="card-media">
+    <span class="tag">Chocolatería</span>
+    <img src="img/03-chocolate-90-cacao.webp" alt="Chocolate 90% cacao" loading="lazy" width="820" height="820">
+    <div class="card-over">Extra amargo y robusto. Muy poco azúcar, mucho carácter.</div>
+  </div>
+  <div class="card-body">
+    <h3>Chocolate 90% cacao</h3>
+    <p class="card-det">Tableta 100 g</p>
+    <div class="card-foot">
+      <span class="price">$3.500</span>
+      <button class="add" aria-label="Agregar Chocolate 90% cacao al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="choco" data-id="04-chocolate-100-cacao" data-name="Chocolate 100% cacao" data-price="4200">
+  <div class="card-media">
+    <span class="tag">Chocolatería</span>
+    <img src="img/04-chocolate-100-cacao.webp" alt="Chocolate 100% cacao" loading="lazy" width="820" height="820">
+    <div class="card-over">Cacao puro, sin azúcar. Ideal para repostería o para tomarlo en taza.</div>
+  </div>
+  <div class="card-body">
+    <h3>Chocolate 100% cacao</h3>
+    <p class="card-det">Tableta 100 g</p>
+    <div class="card-foot">
+      <span class="price">$4.200</span>
+      <button class="add" aria-label="Agregar Chocolate 100% cacao al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="choco" data-id="05-chocolate-almendras" data-name="Chocolate con almendras" data-price="5500">
+  <div class="card-media">
+    <span class="tag">Chocolatería</span>
+    <img src="img/05-chocolate-almendras.webp" alt="Chocolate con almendras" loading="lazy" width="820" height="820">
+    <div class="card-over">Almendras tostadas enteras sobre una base semiamarga. Crocante y amargo a la vez.</div>
+  </div>
+  <div class="card-body">
+    <h3>Chocolate con almendras</h3>
+    <p class="card-det">Tableta 200 g</p>
+    <div class="card-foot">
+      <span class="price">$5.500</span>
+      <button class="add" aria-label="Agregar Chocolate con almendras al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="choco" data-id="06-chocolate-naranja" data-name="Chocolate con naranja" data-price="5000">
+  <div class="card-media">
+    <span class="tag">Chocolatería</span>
+    <img src="img/06-chocolate-naranja.webp" alt="Chocolate con naranja" loading="lazy" width="820" height="820">
+    <div class="card-over">Cáscara de naranja confitada, cítrica, cortando el dulzor del chocolate.</div>
+  </div>
+  <div class="card-body">
+    <h3>Chocolate con naranja</h3>
+    <p class="card-det">Tableta 200 g</p>
+    <div class="card-foot">
+      <span class="price">$5.000</span>
+      <button class="add" aria-label="Agregar Chocolate con naranja al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="choco" data-id="07-bombones-surtidos" data-name="Bombones surtidos" data-price="4800">
+  <div class="card-media">
+    <span class="tag">Chocolatería</span>
+    <img src="img/07-bombones-surtidos.webp" alt="Bombones surtidos" loading="lazy" width="820" height="820">
+    <div class="card-over">Nueve bombones artesanales, uno distinto del otro. Se arman a mano cada mañana.</div>
+  </div>
+  <div class="card-body">
+    <h3>Bombones surtidos</h3>
+    <p class="card-det">Caja x 9</p>
+    <div class="card-foot">
+      <span class="price">$4.800</span>
+      <button class="add" aria-label="Agregar Bombones surtidos al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="choco" data-id="08-bombones-rellenos" data-name="Bombones rellenos" data-price="3500">
+  <div class="card-media">
+    <span class="tag">Chocolatería</span>
+    <img src="img/08-bombones-rellenos.webp" alt="Bombones rellenos" loading="lazy" width="820" height="820">
+    <div class="card-over">Relleno cremoso de dulce de leche bajo una cúpula de chocolate semiamargo.</div>
+  </div>
+  <div class="card-body">
+    <h3>Bombones rellenos</h3>
+    <p class="card-det">Caja x 6</p>
+    <div class="card-foot">
+      <span class="price">$3.500</span>
+      <button class="add" aria-label="Agregar Bombones rellenos al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="choco" data-id="09-brownie-avellanas" data-name="Brownie con avellanas" data-price="3600">
+  <div class="card-media">
+    <span class="tag">Chocolatería</span>
+    <img src="img/09-brownie-avellanas.webp" alt="Brownie con avellanas" loading="lazy" width="820" height="820">
+    <div class="card-over">Húmedo por dentro, con avellanas enteras. Se corta en la barra y sale tibio.</div>
+  </div>
+  <div class="card-body">
+    <h3>Brownie con avellanas</h3>
+    <p class="card-det">Porción 120 g</p>
+    <div class="card-foot">
+      <span class="price">$3.600</span>
+      <button class="add" aria-label="Agregar Brownie con avellanas al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="choco" data-id="10-alfajor-brownie" data-name="Alfajor de brownie" data-price="3200">
+  <div class="card-media">
+    <span class="tag">Chocolatería</span>
+    <img src="img/10-alfajor-brownie.webp" alt="Alfajor de brownie" loading="lazy" width="820" height="820">
+    <div class="card-over">Dos tapas de brownie, dulce de leche en el medio y baño de chocolate.</div>
+  </div>
+  <div class="card-body">
+    <h3>Alfajor de brownie</h3>
+    <p class="card-det">Unidad</p>
+    <div class="card-foot">
+      <span class="price">$3.200</span>
+      <button class="add" aria-label="Agregar Alfajor de brownie al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="cafe" data-id="11-cafe-grano-500g" data-name="Café en grano 500 g" data-price="2800">
+  <div class="card-media">
+    <span class="tag">Café</span>
+    <img src="img/11-cafe-grano-500g.webp" alt="Café en grano 500 g" loading="lazy" width="820" height="820">
+    <div class="card-over">Cosechado en los campos de Minas Gerais, Brasil. Tueste medio, cuerpo redondo.</div>
+  </div>
+  <div class="card-body">
+    <h3>Café en grano 500 g</h3>
+    <p class="card-det">Bolsa 500 g</p>
+    <div class="card-foot">
+      <span class="price">$2.800</span>
+      <button class="add" aria-label="Agregar Café en grano 500 g al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="cafe" data-id="12-cafe-molido-200g" data-name="Café molido 200 g" data-price="2500">
+  <div class="card-media">
+    <span class="tag">Café</span>
+    <img src="img/12-cafe-molido-200g.webp" alt="Café molido 200 g" loading="lazy" width="820" height="820">
+    <div class="card-over">Molienda media, pensada para prensa francesa. Origen Paraguay.</div>
+  </div>
+  <div class="card-body">
+    <h3>Café molido 200 g</h3>
+    <p class="card-det">Bolsa 200 g</p>
+    <div class="card-foot">
+      <span class="price">$2.500</span>
+      <button class="add" aria-label="Agregar Café molido 200 g al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="cafe" data-id="13-cafe-grano-200g" data-name="Café en grano 200 g" data-price="3000">
+  <div class="card-media">
+    <span class="tag">Café</span>
+    <img src="img/13-cafe-grano-200g.webp" alt="Café en grano 200 g" loading="lazy" width="820" height="820">
+    <div class="card-over">La misma cosecha de Brasil, en formato chico para probar.</div>
+  </div>
+  <div class="card-body">
+    <h3>Café en grano 200 g</h3>
+    <p class="card-det">Bolsa 200 g</p>
+    <div class="card-foot">
+      <span class="price">$3.000</span>
+      <button class="add" aria-label="Agregar Café en grano 200 g al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="cafe" data-id="14-cafe-helado" data-name="Café helado" data-price="2900">
+  <div class="card-media">
+    <span class="tag">Café</span>
+    <img src="img/14-cafe-helado.webp" alt="Café helado" loading="lazy" width="820" height="820">
+    <div class="card-over">Cold brew de 18 horas, embotellado y listo para tomar. Fresco y apenas dulce.</div>
+  </div>
+  <div class="card-body">
+    <h3>Café helado</h3>
+    <p class="card-det">Botella 350 ml</p>
+    <div class="card-foot">
+      <span class="price">$2.900</span>
+      <button class="add" aria-label="Agregar Café helado al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="cafe" data-id="16-cafe-molido-500g" data-name="Café molido 500 g" data-price="2100">
+  <div class="card-media">
+    <span class="tag">Café</span>
+    <img src="img/16-cafe-molido-500g.webp" alt="Café molido 500 g" loading="lazy" width="820" height="820">
+    <div class="card-over">Café argentino de altura, molienda fina para cafetera italiana.</div>
+  </div>
+  <div class="card-body">
+    <h3>Café molido 500 g</h3>
+    <p class="card-det">Bolsa 500 g</p>
+    <div class="card-foot">
+      <span class="price">$2.100</span>
+      <button class="add" aria-label="Agregar Café molido 500 g al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="choco" data-id="17-chocolate-blanco-dubai" data-name="Chocolate blanco Dubai" data-price="2300">
+  <div class="card-media">
+    <span class="tag">Chocolatería</span>
+    <img src="img/17-chocolate-blanco-dubai.webp" alt="Chocolate blanco Dubai" loading="lazy" width="820" height="820">
+    <div class="card-over">Chocolate blanco con pistacho y masa kataifi. El que se agota primero.</div>
+  </div>
+  <div class="card-body">
+    <h3>Chocolate blanco Dubai</h3>
+    <p class="card-det">Tableta 100 g</p>
+    <div class="card-foot">
+      <span class="price">$2.300</span>
+      <button class="add" aria-label="Agregar Chocolate blanco Dubai al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="choco" data-id="18-mani-banado" data-name="Maní bañado" data-price="1900">
+  <div class="card-media">
+    <span class="tag">Chocolatería</span>
+    <img src="img/18-mani-banado.webp" alt="Maní bañado" loading="lazy" width="820" height="820">
+    <div class="card-over">Maní crocante cubierto en chocolate belga. Peligrosamente fácil de terminar.</div>
+  </div>
+  <div class="card-body">
+    <h3>Maní bañado</h3>
+    <p class="card-det">Bolsa 250 g</p>
+    <div class="card-foot">
+      <span class="price">$1.900</span>
+      <button class="add" aria-label="Agregar Maní bañado al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="choco" data-id="19-mix-bombones" data-name="Mix de bombones" data-price="3800">
+  <div class="card-media">
+    <span class="tag">Chocolatería</span>
+    <img src="img/19-mix-bombones.webp" alt="Mix de bombones" loading="lazy" width="820" height="820">
+    <div class="card-over">Doce variedades distintas en una sola caja. El regalo que siempre funciona.</div>
+  </div>
+  <div class="card-body">
+    <h3>Mix de bombones</h3>
+    <p class="card-det">Caja x 12</p>
+    <div class="card-foot">
+      <span class="price">$3.800</span>
+      <button class="add" aria-label="Agregar Mix de bombones al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="choco" data-id="21-chocolate-amargo-barra" data-name="Barra de chocolate amargo" data-price="4500">
+  <div class="card-media">
+    <span class="tag">Chocolatería</span>
+    <img src="img/21-chocolate-amargo-barra.webp" alt="Barra de chocolate amargo" loading="lazy" width="820" height="820">
+    <div class="card-over">Barra gruesa para cortar y compartir. 65% cacao, sin aditivos.</div>
+  </div>
+  <div class="card-body">
+    <h3>Barra de chocolate amargo</h3>
+    <p class="card-det">Barra 200 g</p>
+    <div class="card-foot">
+      <span class="price">$4.500</span>
+      <button class="add" aria-label="Agregar Barra de chocolate amargo al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="choco" data-id="22-tableta-dubai-pistacho" data-name="Tableta Dubai con pistacho" data-price="5900">
+  <div class="card-media">
+    <span class="tag">Chocolatería</span>
+    <img src="img/22-tableta-dubai-pistacho.webp" alt="Tableta Dubai con pistacho" loading="lazy" width="820" height="820">
+    <div class="card-over">La versión grande del Dubai: capa gruesa de crema de pistacho.</div>
+  </div>
+  <div class="card-body">
+    <h3>Tableta Dubai con pistacho</h3>
+    <p class="card-det">Tableta 200 g</p>
+    <div class="card-foot">
+      <span class="price">$5.900</span>
+      <button class="add" aria-label="Agregar Tableta Dubai con pistacho al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="choco" data-id="23-chocolate-blanco-barra" data-name="Chocolate blanco clásico" data-price="2800">
+  <div class="card-media">
+    <span class="tag">Chocolatería</span>
+    <img src="img/23-chocolate-blanco-barra.webp" alt="Chocolate blanco clásico" loading="lazy" width="820" height="820">
+    <div class="card-over">Manteca de cacao y vainilla natural. Dulce, sin ser empalagoso.</div>
+  </div>
+  <div class="card-body">
+    <h3>Chocolate blanco clásico</h3>
+    <p class="card-det">Tableta 100 g</p>
+    <div class="card-foot">
+      <span class="price">$2.800</span>
+      <button class="add" aria-label="Agregar Chocolate blanco clásico al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="choco" data-id="24-tableta-almendras-enteras" data-name="Tableta con almendras enteras" data-price="5500">
+  <div class="card-media">
+    <span class="tag">Chocolatería</span>
+    <img src="img/24-tableta-almendras-enteras.webp" alt="Tableta con almendras enteras" loading="lazy" width="820" height="820">
+    <div class="card-over">Almendras enteras sin tostar, chocolate semiamargo. Se ve lo que tiene adentro.</div>
+  </div>
+  <div class="card-body">
+    <h3>Tableta con almendras enteras</h3>
+    <p class="card-det">Tableta 200 g</p>
+    <div class="card-foot">
+      <span class="price">$5.500</span>
+      <button class="add" aria-label="Agregar Tableta con almendras enteras al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="choco" data-id="25-chocolate-frutos-rojos" data-name="Chocolate con frutos rojos" data-price="3900">
+  <div class="card-media">
+    <span class="tag">Chocolatería</span>
+    <img src="img/25-chocolate-frutos-rojos.webp" alt="Chocolate con frutos rojos" loading="lazy" width="820" height="820">
+    <div class="card-over">Frambuesa y cereza liofilizadas. Ácido, dulce y bien rojo.</div>
+  </div>
+  <div class="card-body">
+    <h3>Chocolate con frutos rojos</h3>
+    <p class="card-det">Tableta 100 g</p>
+    <div class="card-foot">
+      <span class="price">$3.900</span>
+      <button class="add" aria-label="Agregar Chocolate con frutos rojos al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article>
+<article class="card" data-cat="combo" data-id="20-combo-nolca" data-name="Combo Nolca" data-price="4000">
+  <div class="card-media">
+    <span class="tag">Combo</span>
+    <img src="img/20-combo-nolca.webp" alt="Combo Nolca" loading="lazy" width="820" height="820">
+    <div class="card-over">Una bolsa de café argentino de 200 g más una tableta de chocolate sorpresa.</div>
+  </div>
+  <div class="card-body">
+    <h3>Combo Nolca</h3>
+    <p class="card-det">Caja regalo</p>
+    <div class="card-foot">
+      <span class="price">$4.000</span>
+      <button class="add" aria-label="Agregar Combo Nolca al pedido">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </div>
+</article></div>
+  </div>
+</section>
+
+<section class="sec carta" id="carta">
+  <div class="wrap">
+    <p class="eyebrow">En el local</p>
+    <h2 class="sec-title">La carta de la barra</h2>
+    <p class="lead">Lo que se toma en la mesa, no se envía. Precios de mostrador, iguales en las tres sucursales.</p>
+    <div class="carta-list"><div class="carta-row">
+  <img src="img/27-espresso.webp" alt="Espresso" loading="lazy" width="820" height="820">
+  <div class="t"><b>Espresso</b><span>Doble, corto, en taza chica.</span></div>
+  <div class="p">$2.200</div>
+</div>
+<div class="carta-row">
+  <img src="img/28-cortado.webp" alt="Cortado" loading="lazy" width="820" height="820">
+  <div class="t"><b>Cortado</b><span>Espresso con un toque de leche texturada.</span></div>
+  <div class="p">$2.500</div>
+</div>
+<div class="carta-row">
+  <img src="img/29-capuchino.webp" alt="Capuchino" loading="lazy" width="820" height="820">
+  <div class="t"><b>Capuchino</b><span>Tres capas, canela por encima si querés.</span></div>
+  <div class="p">$3.400</div>
+</div>
+<div class="carta-row">
+  <img src="img/30-flat-white.webp" alt="Flat white" loading="lazy" width="820" height="820">
+  <div class="t"><b>Flat white</b><span>Más café que leche, microespuma fina.</span></div>
+  <div class="p">$3.600</div>
+</div>
+<div class="carta-row">
+  <img src="img/26-cafe-latte-vaso.webp" alt="Latte" loading="lazy" width="820" height="820">
+  <div class="t"><b>Latte</b><span>En vaso alto, con caramelo salado opcional.</span></div>
+  <div class="p">$3.800</div>
+</div>
+<div class="carta-row">
+  <img src="img/15-latte.webp" alt="Latte de la casa" loading="lazy" width="820" height="820">
+  <div class="t"><b>Latte de la casa</b><span>Con arte en la superficie. Es el que más sale.</span></div>
+  <div class="p">$4.200</div>
+</div></div>
+    <p class="carta-note">Todos los cafés se preparan con nuestro blend de la casa. Leche de almendras o avena sin cargo.</p>
+  </div>
+</section>
+
+<section class="sec" id="sucursales">
+  <div class="wrap">
+    <p class="eyebrow">Sucursales</p>
+    <h2 class="sec-title">Sirviendo café todos los días</h2>
+    <p class="lead" style="margin-top:14px">Tres locales de barrio, cada uno con su carácter. Pasá el mouse por la foto para ver el interior.</p>
+    <div class="sucs"><article class="suc">
+  <div class="suc-media">
+    <img src="img/fachada-villa-pueyrredon.webp" alt="Fachada de la sucursal Villa Pueyrredón" loading="lazy">
+    <img class="b" src="img/interior-05.webp" alt="" aria-hidden="true" loading="lazy">
+  </div>
+  <div class="suc-body">
+    <h3>Villa Pueyrredón</h3>
+    <p class="suc-addr">Bolivia 1123</p>
+    <p class="suc-hrs">Lun a Vie 8:00–20:00 · Sáb y Dom 9:00–21:00</p>
+    <p class="suc-desc">La primera. Piso de madera, barra larga y la tostadora a la vista.</p>
+  </div>
+</article>
+<article class="suc">
+  <div class="suc-media">
+    <img src="img/fachada-parque-chas.webp" alt="Fachada de la sucursal Parque Chas" loading="lazy">
+    <img class="b" src="img/interior-03.webp" alt="" aria-hidden="true" loading="lazy">
+  </div>
+  <div class="suc-body">
+    <h3>Parque Chas</h3>
+    <p class="suc-addr">Berlín 874</p>
+    <p class="suc-hrs">Lun a Vie 8:00–20:00 · Sáb 9:00–21:00 · Dom cerrado</p>
+    <p class="suc-desc">La más chica y la más luminosa. Mesas afuera cuando el tiempo acompaña.</p>
+  </div>
+</article>
+<article class="suc">
+  <div class="suc-media">
+    <img src="img/fachada-caballito.webp" alt="Fachada de la sucursal Caballito" loading="lazy">
+    <img class="b" src="img/interior-06.webp" alt="" aria-hidden="true" loading="lazy">
+  </div>
+  <div class="suc-body">
+    <h3>Caballito</h3>
+    <p class="suc-addr">Donato Álvarez 2753</p>
+    <p class="suc-hrs">Todos los días 8:00–21:00</p>
+    <p class="suc-desc">Ladrillo a la vista y la vitrina de bombones apenas entrás.</p>
+  </div>
+</article></div>
+  </div>
+</section>
+
+<section class="sec dona" id="donaciones">
+  <div class="wrap dona-grid">
+    <div>
+      <p class="eyebrow">Donaciones</p>
+      <h2 class="sec-title">Cada café es un gesto real de ayuda</h2>
+      <p class="lead" style="margin-top:18px">Destinamos un porcentaje de cada venta, junto con las donaciones de clientes y organizaciones, a un fondo que brinda alimentos, educación y apoyo a personas en situación vulnerable. También hacemos eventos y campañas para que la comunidad participe.</p>
+      <div class="alias">
+        <span>Alias para donar:</span><b id="alias">ivan260909</b>
+        <button class="copy-btn" id="copyAlias">Copiar</button>
+      </div>
+    </div>
+    <figure class="dona-fig"><img src="img/donaciones-ilustracion.webp" alt="Ilustración de personas compartiendo en el local de Nolca"></figure>
+  </div>
+</section>
+
+<footer class="foot" id="contacto">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <p class="eyebrow" style="color:var(--deep-accent)">Contacto</p>
+        <h2>¿Nos escribís?</h2>
+        <p>Pedidos especiales, eventos, mayoristas o simplemente para contarnos qué te pareció el café.</p>
+        <form class="form" id="contactForm" novalidate>
+          <input type="text" id="cNombre" name="nombre" placeholder="Tu nombre" autocomplete="name" required>
+          <input type="email" id="cEmail" name="email" placeholder="Tu email" autocomplete="email" required>
+          <textarea id="cMsg" name="mensaje" placeholder="Tu mensaje" required></textarea>
+          <div class="form-actions">
+            <a class="btn btn-primary" id="waBtn" href="#" target="_blank" rel="noopener">Enviar por WhatsApp
+              <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
+            <button class="btn btn-outline-deep" type="button" id="copyMsg">Copiar el mensaje
+              <svg viewBox="0 0 24 24"><path d="M9 9h10v12H9z"/><path d="M5 15V3h10"/></svg></button>
+          </div>
+          <p class="form-hint">¿Preferís mail? Copiá el mensaje y mandalo a <button type="button" class="link-btn" id="copyMail">ikicillof@gmail.com</button></p>
+        </form>
+      </div>
+      <div class="foot-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#top">Inicio</a></li>
+          <li><a href="#tienda">Tienda</a></li>
+          <li><a href="#carta">Carta</a></li>
+          <li><a href="#sucursales">Sucursales</a></li>
+          <li><a href="#donaciones">Donaciones</a></li>
+        </ul>
+        <h4>Contacto directo</h4>
+        <ul>
+          <li><a href="https://wa.me/5491128397462" target="_blank" rel="noopener">WhatsApp 11 2839-7462</a></li>
+          <li><button type="button" class="foot-link-btn" id="copyMailFoot">ikicillof@gmail.com</button></li>
+        </ul>
+        <h4>Seguinos</h4>
+        <div class="socials">
+          <a href="https://www.instagram.com/nolca_coffee_oficial/" target="_blank" rel="noopener" aria-label="Instagram de Nolca">
+            <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 5.68a4.16 4.16 0 1 0 0 8.32 4.16 4.16 0 0 0 0-8.32zm0 6.86a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4zm5.3-7.03a.97.97 0 1 1-1.94 0 .97.97 0 0 1 1.94 0z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/people/Nolca-Coffiee/pfbid0matnjcSfDpABgGSuS5MvVL1qY6K7WHyeefaDxVcGwGg6r24hKV9zeRLJH1D4ZYaFl/" target="_blank" rel="noopener" aria-label="Facebook de Nolca">
+            <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 Cafetería Nolca. Todos los derechos reservados.</span>
+      <span>Villa Pueyrredón · Parque Chas · Caballito</span>
+    </div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="cart" id="cart" aria-label="Carrito de compras" aria-hidden="true">
+  <div class="cart-head">
+    <h3>Tu pedido</h3>
+    <button class="icon-btn" id="closeCart" aria-label="Cerrar el carrito">
+      <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot">
+    <div class="cart-tot"><span>Total</span><b id="total">$0</b></div>
+    <p class="cart-note">Envío a coordinar. Retiro sin cargo en las tres sucursales.</p>
+    <button class="btn btn-primary" id="checkout">Finalizar pedido por WhatsApp
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</aside>
+<div class="scrim" id="modalScrim"></div>
+<div class="modal" id="thanks" role="dialog" aria-modal="true" aria-labelledby="thanksTitle" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+    </div>
+    <p class="eyebrow" style="justify-content:center">Pedido enviado</p>
+    <h2 id="thanksTitle">¡Gracias por tu compra!</h2>
+    <p class="modal-text">Te abrimos WhatsApp con el detalle del pedido. Mandanos el mensaje y te confirmamos la entrega en unos minutos.</p>
+    <p class="modal-total" id="thanksTotal"></p>
+    <button class="btn btn-primary" type="button" id="thanksClose">Volver a la tienda</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  "use strict";
+  var WA = "5491128397462"; // WhatsApp de Nolca
+  var money = function(n){ return "$" + n.toLocaleString("es-AR"); };
+  var $ = function(s){ return document.querySelector(s); };
+  var cart = {};
+
+  /* ---- persistencia tolerante a fallos ---- */
+  try { var raw = localStorage.getItem("nolca-cart"); if (raw) cart = JSON.parse(raw) || {}; } catch(e){ cart = {}; }
+  function save(){ try { localStorage.setItem("nolca-cart", JSON.stringify(cart)); } catch(e){} }
+
+  /* ---- nav ---- */
+  var nav = $("#nav"), menu = $("#menu"), burger = $("#burger");
+  window.addEventListener("scroll", function(){ nav.classList.toggle("stuck", window.scrollY > 12); }, {passive:true});
+  burger.addEventListener("click", function(){
+    var open = menu.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  });
+  menu.addEventListener("click", function(e){
+    if (e.target.tagName === "A"){ menu.classList.remove("open"); burger.setAttribute("aria-expanded","false"); }
+  });
+
+  /* ---- filtros ---- */
+  var chips = document.querySelectorAll(".chip");
+  chips.forEach(function(c){
+    c.addEventListener("click", function(){
+      chips.forEach(function(o){ o.setAttribute("aria-pressed","false"); });
+      c.setAttribute("aria-pressed","true");
+      var cat = c.dataset.cat;
+      document.querySelectorAll("#grid .card").forEach(function(card){
+        card.style.display = (cat === "all" || card.dataset.cat === cat) ? "" : "none";
+      });
+    });
+  });
+
+  /* ---- toast ---- */
+  var toast = $("#toast"), tt;
+  function say(msg){
+    toast.textContent = msg; toast.classList.add("on");
+    clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove("on"); }, 2200);
+  }
+
+  /* ---- carrito ---- */
+  var body = $("#cartBody"), badge = $("#badge"), totalEl = $("#total");
+  function count(){ var n = 0; for (var k in cart) n += cart[k].q; return n; }
+  function total(){ var t = 0; for (var k in cart) t += cart[k].q * cart[k].price; return t; }
+
+  function render(){
+    var keys = Object.keys(cart);
+    if (!keys.length){
+      body.innerHTML = '<p class="cart-empty">Tu carrito está vacío.<br>Elegí algo rico de la tienda.</p>';
+    } else {
+      body.innerHTML = keys.map(function(k){
+        var it = cart[k];
+        return '<div class="ci"><img src="' + it.img + '" alt=""><div class="ci-t">' +
+               '<b>' + it.name + '</b><span class="price">' + money(it.price) + '</span>' +
+               '<div class="qty"><button data-m="-1" data-k="' + k + '" aria-label="Quitar uno de ' + it.name + '">−</button>' +
+               '<span>' + it.q + '</span>' +
+               '<button data-m="1" data-k="' + k + '" aria-label="Agregar uno de ' + it.name + '">+</button></div>' +
+               '</div></div>';
+      }).join("");
+    }
+    var n = count();
+    badge.textContent = n;
+    badge.classList.toggle("on", n > 0);
+    totalEl.textContent = money(total());
+    save();
+  }
+
+  body.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-k]"); if (!b) return;
+    var k = b.dataset.k, m = parseInt(b.dataset.m, 10);
+    if (!cart[k]) return;
+    cart[k].q += m;
+    if (cart[k].q < 1) delete cart[k];
+    render();
+  });
+
+  document.querySelectorAll(".add").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var c = btn.closest(".card"), k = c.dataset.id;
+      if (!cart[k]) cart[k] = { name: c.dataset.name, price: +c.dataset.price, img: c.querySelector("img").src, q: 0 };
+      cart[k].q++;
+      render();
+      btn.classList.add("done");
+      setTimeout(function(){ btn.classList.remove("done"); }, 700);
+      say(c.dataset.name + " agregado al pedido");
+    });
+  });
+
+  var cartEl = $("#cart"), scrim = $("#scrim");
+  function openCart(v){
+    cartEl.classList.toggle("on", v);
+    scrim.classList.toggle("on", v);
+    cartEl.setAttribute("aria-hidden", v ? "false" : "true");
+  }
+  $("#cartBtn").addEventListener("click", function(){ openCart(true); });
+  $("#closeCart").addEventListener("click", function(){ openCart(false); });
+  scrim.addEventListener("click", function(){ openCart(false); });
+  document.addEventListener("keydown", function(e){ if (e.key !== "Escape") return; openCart(false); if (thanks.classList.contains("on")) hideThanks(); });
+
+  /* ---- modal de gracias ---- */
+  var thanks = $("#thanks"), modalScrim = $("#modalScrim");
+  function showThanks(resumen){
+    $("#thanksTotal").textContent = resumen;
+    thanks.classList.add("on"); modalScrim.classList.add("on");
+    thanks.setAttribute("aria-hidden", "false");
+    // el scrim ya bloquea la interaccion; no tocamos el scroll del body
+    // porque altera la altura que mide el visor y descuadra la pagina
+    setTimeout(function(){
+      try { $("#thanksClose").focus({ preventScroll: true }); } catch(e){ $("#thanksClose").focus(); }
+    }, 140);
+  }
+  function hideThanks(){
+    thanks.classList.remove("on"); modalScrim.classList.remove("on");
+    thanks.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    // NO devolvemos el foco al boton del carrito: quedo fuera de pantalla
+    // y el navegador scrollea hacia el, rompiendo la vista.
+    var t = document.getElementById("tienda");
+    if (t) t.scrollIntoView();
+    var chip = document.querySelector(".chip");
+    if (chip){ try { chip.focus({ preventScroll: true }); } catch(e){} }
+  }
+  $("#thanksClose").addEventListener("click", hideThanks);
+  modalScrim.addEventListener("click", hideThanks);
+
+  $("#checkout").addEventListener("click", function(){
+    var keys = Object.keys(cart);
+    if (!keys.length){ say("Todavía no elegiste nada"); return; }
+    var n = count(), t = total();
+    var lines = keys.map(function(k){ return "• " + cart[k].q + "x " + cart[k].name + " — " + money(cart[k].q * cart[k].price); });
+    var msg = "¡Hola Nolca! Quiero hacer este pedido:\n\n" + lines.join("\n") + "\n\nTotal: " + money(t);
+    // el window.open va primero, dentro del gesto del usuario
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    var resumen = n + (n === 1 ? " producto · " : " productos · ") + money(t);
+    cart = {};
+    render();
+    openCart(false);
+    setTimeout(function(){ showThanks(resumen); }, 320);
+  });
+
+  /* ---- alias ---- */
+  $("#copyAlias").addEventListener("click", function(){
+    var t = $("#alias").textContent;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(t).then(function(){ say("Alias copiado"); }, function(){ say("No se pudo copiar. El alias es " + t); });
+    } else { say("El alias es " + t); }
+  });
+
+  /* ---- contacto: WhatsApp + copiar (sin mailto: navega el visor y lo rompe) ---- */
+  var MAIL = "ikicillof@gmail.com";
+  var cN = $("#cNombre"), cE = $("#cEmail"), cM = $("#cMsg");
+  var waBtn = $("#waBtn");
+
+  function cuerpo(){
+    return "Nombre: " + (cN.value || "-") +
+           "\nEmail: " + (cE.value || "-") +
+           "\n\nMensaje:\n" + (cM.value || "-") +
+           "\n\n— Enviado desde la web de Nolca";
+  }
+  function refresh(){
+    waBtn.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("¡Hola Nolca!\n\n" + cuerpo());
+  }
+  [cN, cE, cM].forEach(function(el){ el.addEventListener("input", refresh); });
+  refresh();
+
+  function falta(){
+    if (!cN.value.trim()){ cN.focus(); return "Escribí tu nombre"; }
+    if (!cE.value.trim() || cE.value.indexOf("@") < 1){ cE.focus(); return "Escribí un email válido"; }
+    if (!cM.value.trim()){ cM.focus(); return "Escribí tu mensaje"; }
+    return null;
+  }
+  waBtn.addEventListener("click", function(e){
+    var f = falta();
+    if (f){ e.preventDefault(); say(f); return; }
+    refresh();
+    say("Abriendo WhatsApp…");
+  });
+  $("#contactForm").addEventListener("submit", function(e){ e.preventDefault(); waBtn.click(); });
+
+  function copiar(texto, ok){
+    if (navigator.clipboard){
+      navigator.clipboard.writeText(texto).then(function(){ say(ok); }, function(){ say("No se pudo copiar"); });
+    } else { say("No se pudo copiar"); }
+  }
+  $("#copyMsg").addEventListener("click", function(){
+    var f = falta();
+    if (f){ say(f); return; }
+    copiar("Para: " + MAIL + "\nAsunto: Consulta desde la web de Nolca\n\n" + cuerpo(), "Mensaje copiado. Pegalo en tu mail.");
+  });
+  $("#copyMail").addEventListener("click", function(){ copiar(MAIL, "Mail copiado"); });
+  $("#copyMailFoot").addEventListener("click", function(){ copiar(MAIL, "Mail copiado"); });
+
+  /* ---- reveal on scroll ---- */
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.style.opacity = 1; en.target.style.transform = "none"; io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".card, .suc, .qa-item, .carta-row").forEach(function(el, i){
+      el.style.opacity = 0;
+      el.style.transform = "translateY(16px)";
+      el.style.transition = "opacity .55s ease " + ((i % 8) * 45) + "ms, transform .55s cubic-bezier(.4,0,.2,1) " + ((i % 8) * 45) + "ms";
+      io.observe(el);
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
